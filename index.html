@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omnia Solidarity — Every Need Counts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D72B2B;
+    --red-light: #e94545;
+    --blue: #1B3FA0;
+    --blue-light: #2d5bd4;
+    --gold: #E8C547;
+
+    /* Dark theme */
+    --bg: #0d0d0f;
+    --bg2: #141418;
+    --bg3: #1c1c22;
+    --surface: #1f1f27;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0eff4;
+    --text-muted: #8a8a9a;
+    --nav-bg: rgba(13,13,15,0.92);
+  }
+
+  [data-theme="light"] {
+    --bg: #f5f4f0;
+    --bg2: #eeede8;
+    --bg3: #e5e4de;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --text: #0d0d0f;
+    --text-muted: #5a5a6a;
+    --nav-bg: rgba(245,244,240,0.92);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.4s, color 0.4s;
+    overflow-x: hidden;
+  }
+
+  /* ──────── NAV ──────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    transition: background 0.4s;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px; cursor: pointer;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: bold; color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-icon::after {
+    content: '';
+    position: absolute; inset: 4px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+  }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.25s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active { color: var(--red); }
+
+  .nav-controls {
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .btn-lang, .btn-theme {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    padding: 6px 12px;
+  }
+
+  .btn-lang:hover, .btn-theme:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* ──────── PAGES ──────── */
+  .page { display: none; min-height: 100vh; padding-top: 64px; }
+  .page.active { display: block; }
+
+  /* ──────── HOME ──────── */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 30px; height: 1px;
+    background: var(--red);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--red);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+    max-width: 420px;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background: var(--red-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(215,43,43,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--text);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--red);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--red) 0%, var(--blue) 60%, #0d0d0f 100%);
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(circle at 30% 40%, rgba(215,43,43,0.6) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(27,63,160,0.5) 0%, transparent 50%);
+  }
+
+  .hero-hands {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px; height: 260px;
+  }
+
+  .hand-circle-outer {
+    position: absolute; inset: 0;
+    border: 3px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    animation: rotate 12s linear infinite;
+  }
+
+  .hand-circle-inner {
+    position: absolute; inset: 30px;
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    animation: rotate 8s linear infinite reverse;
+  }
+
+  .hand-center {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.3));
+    animation: pulse-hand 3s ease-in-out infinite;
+  }
+
+  .hero-tag {
+    position: absolute;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .hero-tag.t1 { top: 25%; left: 10%; animation: float1 4s ease-in-out infinite; }
+  .hero-tag.t2 { bottom: 30%; right: 8%; animation: float2 5s ease-in-out infinite; }
+  .hero-tag.t3 { top: 60%; left: 5%; animation: float1 6s ease-in-out infinite 1s; }
+
+  @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes pulse-hand {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ──────── SECTIONS SHARED ──────── */
+  .section {
+    padding: 6rem 5rem;
+    position: relative;
+  }
+
+  .section-alt { background: var(--bg2); }
+
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  /* ──────── HOME MISSION STRIP ──────── */
+  .mission-strip {
+    background: var(--red);
+    padding: 1.5rem 5rem;
+    display: flex; align-items: center; gap: 4rem;
+    overflow: hidden;
+  }
+
+  .mission-word {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.5);
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+
+  .mission-word.highlight { color: white; }
+
+  /* ──────── HOME PILLARS ──────── */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .pillar-card {
+    background: var(--surface);
+    padding: 3rem 2.5rem;
+    transition: background 0.3s;
+  }
+
+  .pillar-card:hover { background: var(--bg3); }
+
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--red);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .pillar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 1.5px;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .pillar-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .pillar-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  /* ──────── ABOUT PAGE ──────── */
+  .about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    padding: 6rem 5rem;
+  }
+
+  .about-intro-text .big-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 2rem;
+  }
+
+  .about-intro-text p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .org-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .org-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--blue));
+  }
+
+  .org-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .org-info-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .org-info-row:last-child { border-bottom: none; }
+
+  .org-icon {
+    width: 36px; height: 36px;
+    background: rgba(215,43,43,0.1);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .org-info-label {
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+
+  .org-info-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* SWOT */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .swot-card {
+    background: var(--surface);
+    padding: 2.5rem;
+  }
+
+  .swot-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    opacity: 0.1;
+    margin-bottom: -1rem;
+  }
+
+  .swot-card.s .swot-letter { color: #22c55e; }
+  .swot-card.w .swot-letter { color: #ef4444; }
+  .swot-card.o .swot-letter { color: #3b82f6; }
+  .swot-card.t .swot-letter { color: #f59e0b; }
+
+  .swot-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .swot-list {
+    list-style: none;
+  }
+
+  .swot-list li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .swot-list li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  /* TEAM */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+  }
+
+  .team-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.8rem 1.2rem;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .team-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .team-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+  .team-card:hover::after { transform: scaleX(1); }
+
+  .team-avatar {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--red), var(--blue));
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: white;
+  }
+
+  .team-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .team-role {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.8rem;
+  }
+
+  .team-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ──────── SERVICES PAGE ──────── */
+  .services-hero {
+    background: linear-gradient(135deg, var(--bg2) 0%, var(--bg) 100%);
+    padding: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .services-intro-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    letter-spacing: 2px;
+    line-height: 0.95;
+    color: var(--text);
+  }
+
+  .services-intro-title span { color: var(--red); display: block; }
+
+  .services-intro-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .aid-tiers {
+    padding: 6rem 5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .aid-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+  }
+
+  .aid-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    border-color: var(--red);
+  }
+
+  .aid-header {
+    padding: 2rem 2rem 1.5rem;
+    background: var(--surface);
+    position: relative;
+  }
+
+  .aid-tier-badge {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .aid-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+
+  .aid-icon {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-size: 2rem;
+  }
+
+  .aid-items {
+    padding: 1.5rem 2rem 2rem;
+    background: var(--bg2);
+    list-style: none;
+  }
+
+  .aid-items li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .aid-items li:last-child { border-bottom: none; }
+
+  .aid-items li::before {
+    content: '✦';
+    color: var(--red);
+    font-size: 8px;
+    flex-shrink: 0;
+  }
+
+  .events-section {
+    padding: 5rem;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .event-card {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    text-align: center;
+  }
+
+  .event-card:hover {
+    border-color: var(--red);
+    transform: translateY(-3px);
+  }
+
+  .event-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+  .event-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+
+  .event-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ──────── CONTACT PAGE ──────── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 64px);
+  }
+
+  .contact-info {
+    background: var(--red);
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-info::before {
+    content: 'CONTACT';
+    position: absolute;
+    bottom: -2rem;
+    left: -1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10rem;
+    color: rgba(255,255,255,0.05);
+    letter-spacing: 5px;
+    pointer-events: none;
+  }
+
+  .contact-info-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    letter-spacing: 2px;
+    color: white;
+    line-height: 0.95;
+    margin-bottom: 2rem;
+  }
+
+  .contact-info-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    max-width: 360px;
+  }
+
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .contact-detail:last-of-type { border-bottom: none; }
+
+  .contact-detail-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-detail-label {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 3px;
+  }
+
+  .contact-detail-value {
+    font-size: 0.9rem;
+    color: white;
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  .contact-social {
+    display: flex; gap: 10px; margin-top: 2.5rem;
+  }
+
+  .social-pill {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .social-pill:hover { background: rgba(255,255,255,0.25); }
+
+  .contact-form-side {
+    padding: 5rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--bg);
+  }
+
+  .contact-form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-form-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 12px 16px;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--red);
+  }
+
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover {
+    background: var(--red-light);
+    box-shadow: 0 10px 30px rgba(215,43,43,0.35);
+    transform: translateY(-2px);
+  }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    border-radius: 8px;
+    color: #22c55e;
+    font-weight: 500;
+    margin-top: 1rem;
+  }
+
+  /* ──────── FOOTER ──────── */
+  footer {
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5rem 2rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer-brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-brand-slogan {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-brand-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 280px;
+  }
+
+  .footer-col-title {
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-links a {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--red); }
+
+  .footer-bottom {
+    padding: 1.5rem 5rem;
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .footer-bottom-text {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .footer-bottom-red { color: var(--red); }
+
+  /* ──────── PAGE TRANSITIONS ──────── */
+  .page {
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ──────── RESPONSIVE ──────── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 300px; }
+    .hero-left { padding: 3rem 2rem; }
+    .section { padding: 4rem 2rem; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .aid-tiers, .events-grid { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .about-intro { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 2rem; }
+    .services-hero { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 2rem; }
+    footer { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem 2rem; }
+    .swot-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .mission-strip { padding: 1.5rem 2rem; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ──────── NAV ──────── -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="logo-icon">🤝</div>
+    <div>
+      <div class="logo-text">OMNIA SOLIDARITY</div>
+      <div class="logo-sub">Every Need Counts</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active" data-en="Home" data-ro="Acasă">Home</a></li>
+    <li><a onclick="showPage('about')" id="nav-about" data-en="About" data-ro="Despre noi">About</a></li>
+    <li><a onclick="showPage('services')" id="nav-services" data-en="Services" data-ro="Servicii">Services</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact" data-en="Contact" data-ro="Contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-controls">
+    <button class="btn-lang" onclick="toggleLang()" id="lang-btn">🇷🇴 RO</button>
+    <button class="btn-theme" onclick="toggleTheme()" id="theme-btn">☀️ Light</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow" data-en="Suceava, Romania · Est. 2025" data-ro="Suceava, România · Înf. 2025">Suceava, Romania · Est. 2025</div>
+      <h1 class="hero-title">
+        OMNIA
+        <span>SOLIDARITY</span>
+      </h1>
+      <p class="hero-subtitle" data-en="A non-profit association dedicated to building stronger communities — because every need counts." data-ro="O asociație non-profit dedicată construirii unor comunități mai puternice — pentru că fiecare nevoie contează.">
+        A non-profit association dedicated to building stronger communities — because every need counts.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('contact')" data-en="Get Involved" data-ro="Implică-te">Get Involved</button>
+        <button class="btn-secondary" onclick="showPage('services')" data-en="Our Services" data-ro="Serviciile noastre">Our Services</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">84K</div>
+          <div class="stat-label" data-en="People in Suceava" data-ro="Locuitori în Suceava">People in Suceava</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">25%</div>
+          <div class="stat-label" data-en="Need food access" data-ro="Au nevoie de alimente">Need food access</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5+</div>
+          <div class="stat-label" data-en="Programs active" data-ro="Programe active">Programs active</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-hands">
+          <div class="hand-circle-outer"></div>
+          <div class="hand-circle-inner"></div>
+          <div class="hand-center">🤝</div>
+        </div>
+        <div class="hero-tag t1" data-en="Immediate Aid" data-ro="Ajutor Imediat">Immediate Aid</div>
+        <div class="hero-tag t2" data-en="Sustainable Support" data-ro="Sprijin Durabil">Sustainable Support</div>
+        <div class="hero-tag t3" data-en="Community Events" data-ro="Evenimente Comunitare">Community Events</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mission-strip">
+    <span class="mission-word highlight">EVERY</span>
+    <span class="mission-word">NEED</span>
+    <span class="mission-word">COUNTS</span>
+    <span class="mission-word">·</span>
+    <span class="mission-word">FIECARE</span>
+    <span class="mission-word highlight">NEVOIE</span>
+    <span class="mission-word">CONTEAZĂ</span>
+    <span class="mission-word">·</span>
+    <span class="mission-word">EVERY</span>
+    <span class="mission-word">NEED</span>
+    <span class="mission-word highlight">COUNTS</span>
+    <span class="mission-word">·</span>
+    <span class="mission-word">FIECARE</span>
+    <span class="mission-word">NEVOIE</span>
+    <span class="mission-word">CONTEAZĂ</span>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-eyebrow" data-en="What we do" data-ro="Ce facem">What we do</div>
+      <h2 class="section-title" data-en="THREE WAYS WE HELP" data-ro="TREI MODURI DE AJUTOR">THREE WAYS WE HELP</h2>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title" data-en="IMMEDIATE AID" data-ro="AJUTOR IMEDIAT">IMMEDIATE AID</div>
+        <p class="pillar-text" data-en="We respond quickly to urgent needs with food packages, hygiene kits, and essential supplies for families in crisis." data-ro="Răspundem rapid nevoilor urgente cu pachete alimentare, truse de igienă și provizii esențiale pentru familii în criză.">
+          We respond quickly to urgent needs with food packages, hygiene kits, and essential supplies for families in crisis.
+        </p>
+        <div class="pillar-tags">
+          <span class="tag" data-en="Food packages" data-ro="Pachete alimentare">Food packages</span>
+          <span class="tag" data-en="Hygiene kits" data-ro="Truse igienă">Hygiene kits</span>
+          <span class="tag" data-en="Clothing" data-ro="Îmbrăcăminte">Clothing</span>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title" data-en="USEFUL AID" data-ro="AJUTOR UTIL">USEFUL AID</div>
+        <p class="pillar-text" data-en="Beyond basics, we provide school supplies and tools to help individuals build capability and improve their long-term situation." data-ro="Dincolo de necesități, oferim rechizite și unelte pentru a ajuta persoanele să-și îmbunătățească situația pe termen lung.">
+          Beyond basics, we provide school supplies and tools to help individuals build capability and improve their long-term situation.
+        </p>
+        <div class="pillar-tags">
+          <span class="tag" data-en="School supplies" data-ro="Rechizite">School supplies</span>
+          <span class="tag" data-en="Tools" data-ro="Unelte">Tools</span>
+          <span class="tag" data-en="Equipment" data-ro="Echipamente">Equipment</span>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title" data-en="SUSTAINABLE AID" data-ro="AJUTOR DURABIL">SUSTAINABLE AID</div>
+        <p class="pillar-text" data-en="We invest in lasting change through workshops, family guidance, and professional integration support so people can stand on their own." data-ro="Investim în schimbare durabilă prin ateliere, îndrumare familială și sprijin pentru integrare profesională.">
+          We invest in lasting change through workshops, family guidance, and professional integration support so people can stand on their own.
+        </p>
+        <div class="pillar-tags">
+          <span class="tag" data-en="Workshops" data-ro="Ateliere">Workshops</span>
+          <span class="tag" data-en="Family support" data-ro="Suport familial">Family support</span>
+          <span class="tag" data-en="Integration" data-ro="Integrare">Integration</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="footer-brand-name">OMNIA SOLIDARITY</div>
+      <div class="footer-brand-slogan">Every Need Counts</div>
+      <p class="footer-brand-text" data-en="A non-profit association committed to supporting vulnerable families in Suceava through immediate, useful, and sustainable aid." data-ro="O asociație non-profit dedicată sprijinirii familiilor vulnerabile din Suceava prin ajutor imediat, util și durabil.">
+        A non-profit association committed to supporting vulnerable families in Suceava through immediate, useful, and sustainable aid.
+      </p>
+    </div>
+    <div>
+      <div class="footer-col-title" data-en="Navigation" data-ro="Navigare">Navigation</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')" data-en="Home" data-ro="Acasă">Home</a></li>
+        <li><a onclick="showPage('about')" data-en="About us" data-ro="Despre noi">About us</a></li>
+        <li><a onclick="showPage('services')" data-en="Services" data-ro="Servicii">Services</a></li>
+        <li><a onclick="showPage('contact')" data-en="Contact" data-ro="Contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title" data-en="Contact" data-ro="Contact">Contact</div>
+      <ul class="footer-links" style="gap:0.8rem">
+        <li style="color:var(--text-muted);font-size:0.85rem">📞 +40 747 515 627</li>
+        <li style="color:var(--text-muted);font-size:0.85rem">✉️ omniasolidarity@gmail.com</li>
+        <li style="color:var(--text-muted);font-size:0.85rem">📍 Bulevardul George Enescu 20, Suceava</li>
+        <li style="color:var(--text-muted);font-size:0.85rem">🌐 www.omniasolidarity.com</li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span class="footer-bottom-text">© 2025 <span class="footer-bottom-red">Omnia Solidarity</span>. <span data-en="All rights reserved." data-ro="Toate drepturile rezervate.">All rights reserved.</span></span>
+    <span class="footer-bottom-text" data-en="Non-profit · Gov. Ordinance 26/2000" data-ro="Non-profit · OG 26/2000">Non-profit · Gov. Ordinance 26/2000</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-about">
+
+  <div class="about-intro">
+    <div class="about-intro-text">
+      <div class="section-eyebrow" data-en="Who we are" data-ro="Cine suntem">Who we are</div>
+      <h2 class="section-title" style="margin-bottom:2rem" data-en="ABOUT OMNIA SOLIDARITY" data-ro="DESPRE OMNIA SOLIDARITY">ABOUT OMNIA SOLIDARITY</h2>
+      <p class="big-quote" data-en='"Omnia Solidarity reflects the idea of global mutual aid and unity."' data-ro='"Omnia Solidarity reflectă ideea de ajutor reciproc global și unitate."'>
+        "Omnia Solidarity reflects the idea of global mutual aid and unity."
+      </p>
+      <p data-en="We are a non-profit association based in Suceava, Romania, registered under Government Ordinance 26/2000. Our mission is to fight poverty by providing immediate relief, useful resources, and long-term support to large families in need." data-ro="Suntem o asociație non-profit din Suceava, România, înregistrată conform OG 26/2000. Misiunea noastră este de a combate sărăcia prin ajutor imediat, resurse utile și sprijin pe termen lung pentru familiile cu mulți copii aflate în nevoie.">
+        We are a non-profit association based in Suceava, Romania, registered under Government Ordinance 26/2000. Our mission is to fight poverty by providing immediate relief, useful resources, and long-term support to large families in need.
+      </p>
+      <p data-en="Our logo — hands joined in solidarity, colored in the spirit of the Romanian flag — embodies our core values. The slogan 'Every Need Counts' is not just a phrase; it is our daily commitment." data-ro="Logoul nostru — mâini unite în solidaritate, colorate în spiritul drapelului românesc — întruchipează valorile noastre fundamentale. Sloganul 'Fiecare nevoie contează' nu este doar o frază; este angajamentul nostru zilnic.">
+        Our logo — hands joined in solidarity, colored in the spirit of the Romanian flag — embodies our core values. The slogan 'Every Need Counts' is not just a phrase; it is our daily commitment.
+      </p>
+      <p data-en="By making our activities engaging and fun — festivals, contests, movie nights — we raise awareness especially among younger generations who might otherwise overlook poverty as an issue." data-ro="Prin activități captivante și distractive — festivaluri, concursuri, seri de film — creștem gradul de conștientizare în special în rândul tinerilor care altfel ar putea ignora problema sărăciei.">
+        By making our activities engaging and fun — festivals, contests, movie nights — we raise awareness especially among younger generations who might otherwise overlook poverty as an issue.
+      </p>
+    </div>
+    <div class="about-visual">
+      <div class="org-card">
+        <div class="org-card-title" data-en="ORGANIZATION DETAILS" data-ro="DETALII ORGANIZAȚIE">ORGANIZATION DETAILS</div>
+        <div class="org-info-row">
+          <div class="org-icon">🏛️</div>
+          <div>
+            <div class="org-info-label" data-en="Legal form" data-ro="Formă juridică">Legal form</div>
+            <div class="org-info-value" data-en="Non-profit Association (OG 26/2000)" data-ro="Asociație non-profit (OG 26/2000)">Non-profit Association (OG 26/2000)</div>
+          </div>
+        </div>
+        <div class="org-info-row">
+          <div class="org-icon">📍</div>
+          <div>
+            <div class="org-info-label" data-en="Headquarters" data-ro="Sediu">Headquarters</div>
+            <div class="org-info-value">Bulevardul George Enescu 20, Suceava</div>
+          </div>
+        </div>
+        <div class="org-info-row">
+          <div class="org-icon">🎯</div>
+          <div>
+            <div class="org-info-label" data-en="Mission" data-ro="Misiune">Mission</div>
+            <div class="org-info-value" data-en="Support families in poverty" data-ro="Sprijinirea familiilor în sărăcie">Support families in poverty</div>
+          </div>
+        </div>
+        <div class="org-info-row">
+          <div class="org-icon">🌐</div>
+          <div>
+            <div class="org-info-label" data-en="Website" data-ro="Website">Website</div>
+            <div class="org-info-value">www.omniasolidarity.com</div>
+          </div>
+        </div>
+        <div class="org-info-row">
+          <div class="org-icon">📱</div>
+          <div>
+            <div class="org-info-label" data-en="Social media" data-ro="Rețele sociale">Social media</div>
+            <div class="org-info-value">@omnissolidarity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SWOT -->
+  <section class="section section-alt">
+    <div class="section-header">
+      <div class="section-eyebrow" data-en="Strategic analysis" data-ro="Analiză strategică">Strategic analysis</div>
+      <h2 class="section-title" data-en="SWOT ANALYSIS" data-ro="ANALIZĂ SWOT">SWOT ANALYSIS</h2>
+    </div>
+    <div class="swot-grid">
+      <div class="swot-card s">
+        <div class="swot-letter">S</div>
+        <div class="swot-title" data-en="STRENGTHS" data-ro="PUNCTE FORTE">STRENGTHS</div>
+        <ul class="swot-list">
+          <li data-en="Proximity to the local population" data-ro="Proximitate față de populația locală">Proximity to the local population</li>
+          <li data-en="Strong values and social commitment" data-ro="Valori puternice și angajament social">Strong values and social commitment</li>
+          <li data-en="Innovative engagement-based approach" data-ro="Abordare inovatoare bazată pe implicare">Innovative engagement-based approach</li>
+        </ul>
+      </div>
+      <div class="swot-card w">
+        <div class="swot-letter">W</div>
+        <div class="swot-title" data-en="WEAKNESSES" data-ro="PUNCTE SLABE">WEAKNESSES</div>
+        <ul class="swot-list">
+          <li data-en="Lack of visibility (new organization)" data-ro="Vizibilitate redusă (organizație nouă)">Lack of visibility (new organization)</li>
+          <li data-en="Limited financial resources" data-ro="Resurse financiare limitate">Limited financial resources</li>
+          <li data-en="Shortage of volunteers" data-ro="Lipsă de voluntari">Shortage of volunteers</li>
+        </ul>
+      </div>
+      <div class="swot-card o">
+        <div class="swot-letter">O</div>
+        <div class="swot-title" data-en="OPPORTUNITIES" data-ro="OPORTUNITĂȚI">OPPORTUNITIES</div>
+        <ul class="swot-list">
+          <li data-en="Local and European subsidies" data-ro="Subvenții locale și europene">Local and European subsidies</li>
+          <li data-en="National and international partnerships" data-ro="Parteneriate naționale și internaționale">National and international partnerships</li>
+          <li data-en="Growing solidarity movement" data-ro="Mișcare de solidaritate în creștere">Growing solidarity movement</li>
+        </ul>
+      </div>
+      <div class="swot-card t">
+        <div class="swot-letter">T</div>
+        <div class="swot-title" data-en="THREATS" data-ro="AMENINȚĂRI">THREATS</div>
+        <ul class="swot-list">
+          <li data-en="Competition from established charities" data-ro="Concurență din partea organizațiilor consacrate">Competition from established charities</li>
+          <li data-en="Possible legislative changes" data-ro="Posibile modificări legislative">Possible legislative changes</li>
+          <li data-en="Lack of initial public trust" data-ro="Lipsă de încredere publică inițială">Lack of initial public trust</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-eyebrow" data-en="The people behind the mission" data-ro="Oamenii din spatele misiunii">The people behind the mission</div>
+      <h2 class="section-title" data-en="OUR TEAM" data-ro="ECHIPA NOASTRĂ">OUR TEAM</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">E</div>
+        <div class="team-name">Eloim</div>
+        <div class="team-role" data-en="Director" data-ro="Director">Director</div>
+        <div class="team-desc" data-en="Sets objectives and guides the team toward the association's mission." data-ro="Stabilește obiectivele și ghidează echipa spre misiunea asociației.">Sets objectives and guides the team toward the association's mission.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">B</div>
+        <div class="team-name">Benjamin</div>
+        <div class="team-role" data-en="Communication Manager" data-ro="Manager Comunicare">Communication Manager</div>
+        <div class="team-desc" data-en="Makes the project known and manages the association's public image." data-ro="Face proiectul cunoscut și gestionează imaginea publică a asociației.">Makes the project known and manages the association's public image.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">L</div>
+        <div class="team-name">Lucas</div>
+        <div class="team-role" data-en="Financing Manager" data-ro="Manager Finanțare">Financing Manager</div>
+        <div class="team-desc" data-en="Finds funding and manages the association's budget responsibly." data-ro="Găsește finanțări și gestionează responsabil bugetul asociației.">Finds funding and manages the association's budget responsibly.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">L</div>
+        <div class="team-name">Louis</div>
+        <div class="team-role" data-en="Analyst" data-ro="Analist">Analyst</div>
+        <div class="team-desc" data-en="Studies the market, identifies community needs and gaps to address." data-ro="Studiază piața, identifică nevoile și lacunele comunității.">Studies the market, identifies community needs and gaps to address.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">I</div>
+        <div class="team-name">Iulia-Elisa</div>
+        <div class="team-role" data-en="Project Manager" data-ro="Manager Proiect">Project Manager</div>
+        <div class="team-desc" data-en="Organizes and carries out the association's project actions on the ground." data-ro="Organizează și realizează acțiunile proiectului asociației pe teren.">Organizes and carries out the association's project actions on the ground.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="footer-brand-name">OMNIA SOLIDARITY</div>
+      <div class="footer-brand-slogan">Every Need Counts</div>
+      <p class="footer-brand-text" data-en="A non-profit association committed to supporting vulnerable families in Suceava." data-ro="O asociație non-profit dedicată sprijinirii familiilor vulnerabile din Suceava.">A non-profit association committed to supporting vulnerable families in Suceava.</p>
+    </div>
+    <div>
+      <div class="footer-col-title" data-en="Navigation" data-ro="Navigare">Navigation</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')" data-en="Home" data-ro="Acasă">Home</a></li>
+        <li><a onclick="showPage('about')" data-en="About us" data-ro="Despre noi">About us</a></li>
+        <li><a onclick="showPage('services')" data-en="Services" data-ro="Servicii">Services</a></li>
+        <li><a onclick="showPage('contact')" data-en="Contact" data-ro="Contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title" data-en="Contact" data-ro="Contact">Contact</div>
+      <ul class="footer-links" style="gap:0.8rem">
+        <li style="color:var(--text-muted);font-size:0.85rem">📞 +40 747 515 627</li>
+        <li style="color:var(--text-muted);font-size:0.85rem">✉️ omniasolidarity@gmail.com</li>
+        <li style="color:var(--text-muted);font-size:0.85rem">📍 Bulevardul George Enescu 20, Suceava</li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span class="footer-bottom-text">© 2025 <span class="footer-bottom-red">Omnia Solidarity</span>. <span data-en="All rights reserved." data-ro="Toate drepturile rezervate.">All rights reserved.</span></span>
+    <span class="footer-bottom-text" data-en="Non-profit · Gov. Ordinance 26/2000" data-ro="Non-profit · OG 26/2000">Non-profit · Gov. Ordinance 26/2000</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SERVICES PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-services">
+
+  <div class="services-hero">
+    <div>
+      <div class="section-eyebrow" data-en="What we offer" data-ro="Ce oferim">What we offer</div>
+      <h2 class="services-intro-title">
+        OUR
+        <span>SERVICES</span>
+      </h2>
+    </div>
+    <div>
+      <p class="services-intro-text" data-en="Omnia Solidarity provides a wide range of services — from urgent material aid to community events that create joy while raising support for those in need. We believe that helping should be joyful and engaging for everyone involved." data-ro="Omnia Solidarity oferă o gamă largă de servicii — de la ajutor material urgent la evenimente comunitare care creează bucurie, strângând totodată sprijin pentru cei nevoiași. Credem că a ajuta trebuie să fie bucuros și captivant pentru toți cei implicați.">
+        Omnia Solidarity provides a wide range of services — from urgent material aid to community events that create joy while raising support for those in need. We believe that helping should be joyful and engaging for everyone involved.
+      </p>
+    </div>
+  </div>
+
+  <div class="aid-tiers">
+    <div class="aid-card">
+      <div class="aid-header">
+        <div class="aid-tier-badge" data-en="Tier 1 — Urgent" data-ro="Nivelul 1 — Urgent">Tier 1 — Urgent</div>
+        <div class="aid-title" data-en="IMMEDIATE AID" data-ro="AJUTOR IMEDIAT">IMMEDIATE AID</div>
+        <div class="aid-icon">⚡</div>
+      </div>
+      <ul class="aid-items">
+        <li data-en="Food packages for families in need" data-ro="Pachete alimentare pentru familii nevoiașe">Food packages for families in need</li>
+        <li data-en="Hygiene and personal care kits" data-ro="Truse de igienă și îngrijire personală">Hygiene and personal care kits</li>
+        <li data-en="Clothing and essential everyday supplies" data-ro="Îmbrăcăminte și provizii zilnice esențiale">Clothing and essential everyday supplies</li>
+      </ul>
+    </div>
+    <div class="aid-card">
+      <div class="aid-header">
+        <div class="aid-tier-badge" data-en="Tier 2 — Empowerment" data-ro="Nivelul 2 — Capacitare">Tier 2 — Empowerment</div>
+        <div class="aid-title" data-en="USEFUL AID" data-ro="AJUTOR UTIL">USEFUL AID</div>
+        <div class="aid-icon">🎒</div>
+      </div>
+      <ul class="aid-items">
+        <li data-en="School supplies for children" data-ro="Rechizite școlare pentru copii">School supplies for children</li>
+        <li data-en="Professional tools and equipment" data-ro="Unelte și echipamente profesionale">Professional tools and equipment</li>
+        <li data-en="Resources for skill development" data-ro="Resurse pentru dezvoltarea competențelor">Resources for skill development</li>
+      </ul>
+    </div>
+    <div class="aid-card">
+      <div class="aid-header">
+        <div class="aid-tier-badge" data-en="Tier 3 — Long-term" data-ro="Nivelul 3 — Termen lung">Tier 3 — Long-term</div>
+        <div class="aid-title" data-en="SUSTAINABLE AID" data-ro="AJUTOR DURABIL">SUSTAINABLE AID</div>
+        <div class="aid-icon">🌱</div>
+      </div>
+      <ul class="aid-items">
+        <li data-en="Community workshops and training" data-ro="Ateliere comunitare și formare">Community workshops and training</li>
+        <li data-en="Family support and guidance programs" data-ro="Programe de sprijin și îndrumare familială">Family support and guidance programs</li>
+        <li data-en="Professional integration assistance" data-ro="Asistență pentru integrare profesională">Professional integration assistance</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="events-section">
+    <div class="section-header">
+      <div class="section-eyebrow" data-en="Community events" data-ro="Evenimente comunitare">Community events</div>
+      <h2 class="section-title" data-en="HOW WE RAISE SUPPORT" data-ro="CUM STRÂNGEM SPRIJIN">HOW WE RAISE SUPPORT</h2>
+      <p style="color:var(--text-muted);margin-top:1rem;max-width:600px;font-size:0.95rem;line-height:1.7" 
+         data-en="We hold engaging events that bring the community together. Every item collected and donation raised goes directly to people in need."
+         data-ro="Organizăm evenimente captivante care reunesc comunitatea. Fiecare articol colectat și donație strânsă merge direct la persoanele nevoiașe.">
+        We hold engaging events that bring the community together. Every item collected and donation raised goes directly to people in need.
+      </p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-icon">🎪</div>
+        <div class="event-name" data-en="FESTIVALS" data-ro="FESTIVALURI">FESTIVALS</div>
+        <p class="event-desc" data-en="Community festivals that bring people together in a joyful atmosphere while raising awareness." data-ro="Festivaluri comunitare care reunesc oamenii într-o atmosferă veselă, conștientizând totodată publicul.">Community festivals that bring people together in a joyful atmosphere while raising awareness.</p>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🏆</div>
+        <div class="event-name" data-en="CONTESTS" data-ro="CONCURSURI">CONTESTS</div>
+        <p class="event-desc" data-en="Fun competitions where participants contribute to the cause — cooking contests donate food directly." data-ro="Competiții distractive unde participanții contribuie la cauză — concursurile culinare donează mâncare direct.">Fun competitions where participants contribute to the cause — cooking contests donate food directly.</p>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🎬</div>
+        <div class="event-name" data-en="MOVIE NIGHTS" data-ro="SERI DE FILM">MOVIE NIGHTS</div>
+        <p class="event-desc" data-en="Outdoor screenings that build community bonds and serve as donation collection points." data-ro="Proiecții în aer liber care consolidează legăturile comunitare și servesc drept puncte de colectare a donațiilor.">Outdoor screenings that build community bonds and serve as donation collection points.</p>
+      </div>
+      <div class="event-card">
+        <div class="event-icon">🤝</div>
+        <div class="event-name" data-en="GATHERINGS" data-ro="ÎNTÂLNIRI">GATHERINGS</div>
+        <p class="event-desc" data-en="Regular community meet-ups that foster connection, belonging, and collective action." data-ro="Întâlniri comunitare regulate care promovează conexiunea, apartenența și acțiunea colectivă.">Regular community meet-ups that foster connection, belonging, and collective action.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <div class="footer-brand-name">OMNIA SOLIDARITY</div>
+      <div class="footer-brand-slogan">Every Need Counts</div>
+      <p class="footer-brand-text" data-en="A non-profit association committed to supporting vulnerable families in Suceava." data-ro="O asociație non-profit dedicată sprijinirii familiilor vulnerabile din Suceava.">A non-profit association committed to supporting vulnerable families in Suceava.</p>
+    </div>
+    <div>
+      <div class="footer-col-title" data-en="Navigation" data-ro="Navigare">Navigation</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')" data-en="Home" data-ro="Acasă">Home</a></li>
+        <li><a onclick="showPage('about')" data-en="About us" data-ro="Despre noi">About us</a></li>
+        <li><a onclick="showPage('services')" data-en="Services" data-ro="Servicii">Services</a></li>
+        <li><a onclick="showPage('contact')" data-en="Contact" data-ro="Contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title" data-en="Contact" data-ro="Contact">Contact</div>
+      <ul class="footer-links" style="gap:0.8rem">
+        <li style="color:var(--text-muted);font-size:0.85rem">📞 +40 747 515 627</li>
+        <li style="color:var(--text-muted);font-size:0.85rem">✉️ omniasolidarity@gmail.com</li>
+        <li style="color:var(--text-muted);font-size:0.85rem">📍 Bulevardul George Enescu 20, Suceava</li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span class="footer-bottom-text">© 2025 <span class="footer-bottom-red">Omnia Solidarity</span>. <span data-en="All rights reserved." data-ro="Toate drepturile rezervate.">All rights reserved.</span></span>
+    <span class="footer-bottom-text" data-en="Non-profit · Gov. Ordinance 26/2000" data-ro="Non-profit · OG 26/2000">Non-profit · Gov. Ordinance 26/2000</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     CONTACT PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h2 class="contact-info-title" data-en="GET IN TOUCH WITH US" data-ro="CONTACTEAZĂ-NE">GET IN TOUCH WITH US</h2>
+      <p class="contact-info-sub" data-en="Whether you want to donate, volunteer, or simply learn more about our work — we'd love to hear from you. Every contact matters." data-ro="Fie că vrei să donezi, să faci voluntariat sau pur și simplu să afli mai multe despre munca noastră — ne bucurăm să auzim de tine. Fiecare contact contează.">
+        Whether you want to donate, volunteer, or simply learn more about our work — we'd love to hear from you. Every contact matters.
+      </p>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div>
+          <div class="contact-detail-label" data-en="Phone" data-ro="Telefon">Phone</div>
+          <div class="contact-detail-value">+40 747 515 627</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div>
+          <div class="contact-detail-label" data-en="Email" data-ro="Email">Email</div>
+          <div class="contact-detail-value">omniasolidarity@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div>
+          <div class="contact-detail-label" data-en="Address" data-ro="Adresă">Address</div>
+          <div class="contact-detail-value">Bulevardul George Enescu 20, Suceava</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🌐</div>
+        <div>
+          <div class="contact-detail-label" data-en="Website" data-ro="Website">Website</div>
+          <div class="contact-detail-value">www.omniasolidarity.com</div>
+        </div>
+      </div>
+
+      <div class="contact-social">
+        <a class="social-pill" href="#">@omnissolidarity</a>
+        <a class="social-pill" href="#">Instagram</a>
+        <a class="social-pill" href="#">Facebook</a>
+      </div>
+    </div>
+
+    <div class="contact-form-side">
+      <div class="contact-form-title" data-en="SEND A MESSAGE" data-ro="TRIMITE UN MESAJ">SEND A MESSAGE</div>
+      <p class="contact-form-sub" data-en="Fill in the form below and we'll get back to you as soon as possible." data-ro="Completează formularul de mai jos și îți vom răspunde cât mai curând posibil.">
+        Fill in the form below and we'll get back to you as soon as possible.
+      </p>
+
+      <div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-en="First name" data-ro="Prenume">First name</label>
+            <input type="text" class="form-input" id="fname" placeholder="Maria">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Last name" data-ro="Nume">Last name</label>
+            <input type="text" class="form-input" id="lname" placeholder="Popescu">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Email address" data-ro="Adresă email">Email address</label>
+          <input type="email" class="form-input" id="email" placeholder="email@exemplu.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="I want to..." data-ro="Vreau să...">I want to...</label>
+          <select class="form-input" id="subject">
+            <option data-en="Donate" data-ro="Donez">Donate</option>
+            <option data-en="Volunteer" data-ro="Fac voluntariat">Volunteer</option>
+            <option data-en="Partner with you" data-ro="Parteneriez cu voi">Partner with you</option>
+            <option data-en="Get help" data-ro="Primesc ajutor">Get help</option>
+            <option data-en="Learn more" data-ro="Aflu mai multe">Learn more</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Message" data-ro="Mesaj">Message</label>
+          <textarea class="form-textarea" id="message" placeholder="..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()" data-en="SEND MESSAGE" data-ro="TRIMITE MESAJUL">SEND MESSAGE</button>
+        <div class="form-success" id="form-success">
+          ✅ <span data-en="Message sent! We'll be in touch soon." data-ro="Mesaj trimis! Te contactăm în curând.">Message sent! We'll be in touch soon.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <div class="footer-brand-name">OMNIA SOLIDARITY</div>
+      <div class="footer-brand-slogan">Every Need Counts</div>
+      <p class="footer-brand-text" data-en="A non-profit association committed to supporting vulnerable families in Suceava." data-ro="O asociație non-profit dedicată sprijinirii familiilor vulnerabile din Suceava.">A non-profit association committed to supporting vulnerable families in Suceava.</p>
+    </div>
+    <div>
+      <div class="footer-col-title" data-en="Navigation" data-ro="Navigare">Navigation</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')" data-en="Home" data-ro="Acasă">Home</a></li>
+        <li><a onclick="showPage('about')" data-en="About us" data-ro="Despre noi">About us</a></li>
+        <li><a onclick="showPage('services')" data-en="Services" data-ro="Servicii">Services</a></li>
+        <li><a onclick="showPage('contact')" data-en="Contact" data-ro="Contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title" data-en="Contact" data-ro="Contact">Contact</div>
+      <ul class="footer-links" style="gap:0.8rem">
+        <li style="color:var(--text-muted);font-size:0.85rem">📞 +40 747 515 627</li>
+        <li style="color:var(--text-muted);font-size:0.85rem">✉️ omniasolidarity@gmail.com</li>
+        <li style="color:var(--text-muted);font-size:0.85rem">📍 Bulevardul George Enescu 20, Suceava</li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span class="footer-bottom-text">© 2025 <span class="footer-bottom-red">Omnia Solidarity</span>. <span data-en="All rights reserved." data-ro="Toate drepturile rezervate.">All rights reserved.</span></span>
+    <span class="footer-bottom-text" data-en="Non-profit · Gov. Ordinance 26/2000" data-ro="Non-profit · OG 26/2000">Non-profit · Gov. Ordinance 26/2000</span>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'en';
+  let currentTheme = 'dark';
+  let currentPage = 'home';
+
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.getElementById('nav-' + page).classList.add('active');
+    currentPage = page;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleTheme() {
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    document.getElementById('theme-btn').textContent = currentTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'en' ? 'ro' : 'en';
+    document.getElementById('lang-btn').textContent = currentLang === 'en' ? '🇷🇴 RO' : '🇬🇧 EN';
+    applyLang();
+  }
+
+  function applyLang() {
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const val = el.getAttribute('data-' + currentLang);
+      if (val) el.textContent = val;
+    });
+    // Handle select options
+    document.querySelectorAll('select option[data-en]').forEach(opt => {
+      const val = opt.getAttribute('data-' + currentLang);
+      if (val) opt.textContent = val;
+    });
+  }
+
+  function submitForm() {
+    const fname = document.getElementById('fname').value;
+    const email = document.getElementById('email').value;
+    if (!fname || !email) {
+      alert(currentLang === 'en' ? 'Please fill in at least your name and email.' : 'Te rugăm să completezi cel puțin numele și emailul.');
+      return;
+    }
+    const success = document.getElementById('form-success');
+    success.style.display = 'block';
+    // Update the success text if in Romanian
+    const span = success.querySelector('span');
+    if (span) {
+      span.textContent = currentLang === 'ro' ? 'Mesaj trimis! Te contactăm în curând.' : "Message sent! We'll be in touch soon.";
+    }
+    setTimeout(() => { success.style.display = 'none'; }, 4000);
+    document.getElementById('fname').value = '';
+    document.getElementById('lname').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('message').value = '';
+  }
+</script>
+</body>
+</html>
